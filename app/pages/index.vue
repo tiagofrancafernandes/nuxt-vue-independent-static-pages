@@ -4,6 +4,9 @@ useHead({
 });
 
 const router = useRouter();
+const {
+    public: { appVersion },
+} = useRuntimeConfig();
 
 function formatTitle(path: string): string {
     const segment =
@@ -124,6 +127,23 @@ const pages = computed(() => {
                     to get started.
                 </p>
             </section>
+
+            <footer class="mt-12 flex items-center justify-end text-xs text-neutral-500 dark:text-neutral-400">
+                <a
+                    v-if="appVersion && appVersion !== 'dev'"
+                    :href="`https://github.com/tiagofrancafernandes/nuxt-vue-independent-static-pages/commit/${appVersion}`"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-mono transition hover:text-neutral-900 dark:hover:text-neutral-100"
+                >
+                    <Icon name="lucide:git-commit-horizontal" class="h-3.5 w-3.5" />
+                    version {{ appVersion }}
+                </a>
+                <span v-else class="inline-flex items-center gap-1.5 font-mono">
+                    <Icon name="lucide:git-commit-horizontal" class="h-3.5 w-3.5" />
+                    version {{ appVersion || 'dev' }}
+                </span>
+            </footer>
         </div>
     </main>
 </template>
